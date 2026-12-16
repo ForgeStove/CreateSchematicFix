@@ -1,0 +1,7 @@
+{
+	"create_schematic_fix.config.category.create": "Create",
+	"create_schematic_fix.config.option.create.schematicBeDataFix": "Blueprint block entity data fix",
+	"create_schematic_fix.config.option.create.schematicBeDataFix.tooltip": "Keeps full configuration data when printing factory gauges, frogports and chain conveyors and avoids early connection removal",
+	"create_schematic_fix.config.option.create.schematicCoordinateFix": "Blueprint coordinate transform fix",
+	"create_schematic_fix.config.option.create.schematicCoordinateFix.tooltip": "Stores factory gauge connections relative to the gauge when saving blueprints and rotates, mirrors and translates gauge and frogport target coordinates when printing"
+}

@@ -1,0 +1,7 @@
+{
+	"create_schematic_fix.config.category.create": "机械动力",
+	"create_schematic_fix.config.option.create.schematicBeDataFix": "蓝图方块实体数据修复",
+	"create_schematic_fix.config.option.create.schematicBeDataFix.tooltip": "蓝图打印工厂仪表、蛙港与锁链传动轮时保留完整配置数据，避免连线、目标绑定、地址丢失与连接被提前清除",
+	"create_schematic_fix.config.option.create.schematicCoordinateFix": "蓝图坐标变换修复",
+	"create_schematic_fix.config.option.create.schematicCoordinateFix.tooltip": "蓝图保存时将工厂仪表连线坐标转为相对坐标，打印时对工厂仪表与蛙港的目标坐标做旋转、镜像与平移变换"
+}

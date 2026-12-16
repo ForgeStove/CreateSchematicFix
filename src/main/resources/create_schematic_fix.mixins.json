@@ -1,0 +1,15 @@
+{
+	"required": false,
+	"minVersion": "0",
+	"plugin": "io.github.forgestove.create_schematic_fix.foundation.mixin.MixinPlugin",
+	"package": "io.github.forgestove.create_schematic_fix.foundation.mixin",
+	"mixins": [
+		"create.ArmSchematicFixMixin",
+		"create.ChainConveyorSchematicFixMixin",
+		"create.FactoryPanelTransformMixin",
+		"create.LaunchedItemForBeltMixin",
+		"create.PackagePortTransformMixin",
+		"create.SchematicannonBeltDyeFixMixin",
+		"create.SchematicExportCoordinateFixMixin"
+	]
+}
