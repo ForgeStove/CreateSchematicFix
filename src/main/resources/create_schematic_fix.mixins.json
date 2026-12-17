@@ -9,6 +9,7 @@
 		"create.FactoryPanelTransformMixin",
 		"create.LaunchedItemForBeltMixin",
 		"create.PackagePortTransformMixin",
+		"create.PoweredShaftSchematicFixMixin",
 		"create.SchematicannonBeltDyeFixMixin",
 		"create.SchematicExportCoordinateFixMixin"
 	]

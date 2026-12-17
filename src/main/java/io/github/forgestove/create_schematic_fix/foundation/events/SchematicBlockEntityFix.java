@@ -2,9 +2,12 @@ package io.github.forgestove.create_schematic_fix.foundation.events;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.api.schematic.nbt.SafeNbtWriterRegistry;
+import com.simibubi.create.api.schematic.requirement.SchematicRequirementRegistries;
 import com.simibubi.create.content.kinetics.belt.BeltBlock;
 import com.simibubi.create.content.kinetics.belt.BeltBlockEntity;
 import com.simibubi.create.content.kinetics.belt.BeltSlope;
+import com.simibubi.create.content.schematics.requirement.ItemRequirement;
+import com.simibubi.create.content.schematics.requirement.ItemRequirement.ItemUseType;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import io.github.forgestove.create_schematic_fix.CSF;
 import net.minecraft.core.BlockPos;
@@ -28,6 +31,13 @@ public final class SchematicBlockEntityFix {
 			SafeNbtWriterRegistry.REGISTRY.register(AllBlockEntityTypes.FACTORY_PANEL.get(), SchematicBlockEntityFix::writeData);
 			SafeNbtWriterRegistry.REGISTRY.register(AllBlockEntityTypes.PACKAGE_FROGPORT.get(), SchematicBlockEntityFix::writeData);
 			SafeNbtWriterRegistry.REGISTRY.register(AllBlockEntityTypes.BELT.get(), SchematicBlockEntityFix::writeBeltData);
+			SchematicRequirementRegistries.BLOCKS.register(
+				AllBlocks.POWERED_SHAFT.get(),
+				(state, be) -> CSF.serverConfig.create.schematicBeDataFix ? new ItemRequirement(
+					ItemUseType.CONSUME,
+					AllBlocks.SHAFT.asStack()
+				) : ItemRequirement.INVALID
+			);
 		});
 	}
 	private static void writeData(BlockEntity be, CompoundTag tag, Provider registries) {
