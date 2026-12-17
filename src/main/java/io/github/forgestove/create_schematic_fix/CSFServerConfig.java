@@ -8,5 +8,6 @@ public class CSFServerConfig {
 	public static class Create {
 		public boolean schematicBeDataFix = true;
 		public boolean schematicCoordinateFix = true;
+		public boolean schematicFluidPrint = true;
 	}
 }

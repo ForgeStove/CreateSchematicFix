@@ -6,15 +6,21 @@
 	"mixins": [
 		"create.ArmSchematicFixMixin",
 		"create.BlockHelperSchematicContextMixin",
+		"create.BlockHelperWaterloggedFixMixin",
 		"create.ChainConveyorSchematicFixMixin",
 		"create.FactoryPanelTransformMixin",
 		"create.FluidTankSchematicFixMixin",
 		"create.ItemVaultSchematicFixMixin",
 		"create.LaunchedItemForBeltMixin",
+		"create.MaterialChecklistFluidFixMixin",
 		"create.MechanicalCrafterMirrorFixMixin",
 		"create.PackagePortTransformMixin",
 		"create.PoweredShaftSchematicFixMixin",
 		"create.SchematicannonBeltDyeFixMixin",
-		"create.SchematicExportCoordinateFixMixin"
+		"create.SchematicannonFluidFixMixin",
+		"create.SchematicannonScreenFluidFixMixin",
+		"create.SchematicExportCoordinateFixMixin",
+		"create.SchematicPrinterFluidFixMixin",
+		"create.SchematicRendererFluidFixMixin"
 	]
 }
