@@ -5,9 +5,11 @@
 	"package": "io.github.forgestove.create_schematic_fix.foundation.mixin",
 	"mixins": [
 		"create.ArmSchematicFixMixin",
+		"create.BlockHelperSchematicContextMixin",
 		"create.ChainConveyorSchematicFixMixin",
 		"create.FactoryPanelTransformMixin",
 		"create.FluidTankSchematicFixMixin",
+		"create.ItemVaultSchematicFixMixin",
 		"create.LaunchedItemForBeltMixin",
 		"create.MechanicalCrafterMirrorFixMixin",
 		"create.PackagePortTransformMixin",

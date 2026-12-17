@@ -93,9 +93,17 @@ public final class SchematicBlockEntityFix {
 			vault.writeSafe(tag, registries);
 			return;
 		}
-		tag.putBoolean("Uninitialized", true);
-		tag.putInt("Size", 1);
-		tag.putInt("Length", 1);
+		if (vault.isController()) {
+			tag.putInt("Size", vault.getWidth());
+			tag.putInt("Length", vault.getHeight());
+			return;
+		}
+		if (vault.getBlockPos().equals(vault.getLastKnownPos())) tag.put("Controller", NbtUtils.writeBlockPos(vault.getController()));
+		else {
+			tag.putBoolean("Uninitialized", true);
+			tag.putInt("Size", 1);
+			tag.putInt("Length", 1);
+		}
 	}
 	public static void makeGaugePositionsRelative(CompoundTag templateTag) {
 		ListTag palette = templateTag.getList("palette", Tag.TAG_COMPOUND);
