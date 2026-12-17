@@ -33,7 +33,7 @@ public abstract class ArmSchematicFixMixin extends KineticBlockEntity {
 	protected abstract boolean isAreaActuallyLoaded(BlockPos center, int range);
 	@Inject(method = "initInteractionPoints", at = @At("HEAD"), cancellable = true)
 	private void initSchematicPoints(CallbackInfo ci) {
-		if (!CSF.serverConfig.create.schematicBeDataFix) return;
+		if (!CSF.serverConfig.fix.mechanicalArmFix) return;
 		if (!updateInteractionPoints || interactionPointTag == null) return;
 		if (!wasMoved) return;
 		var self = (ArmBlockEntity) (Object) this;
@@ -64,7 +64,7 @@ public abstract class ArmSchematicFixMixin extends KineticBlockEntity {
 	}
 	@Inject(method = "tick", at = @At("TAIL"))
 	private void retryPendingPoints(CallbackInfo ci) {
-		if (!CSF.serverConfig.create.schematicBeDataFix || csf$pendingPoints.isEmpty()) return;
+		if (!CSF.serverConfig.fix.mechanicalArmFix || csf$pendingPoints.isEmpty()) return;
 		var self = (ArmBlockEntity) (Object) this;
 		var level = self.getLevel();
 		if (level == null || level.isClientSide) return;

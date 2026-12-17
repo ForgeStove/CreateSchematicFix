@@ -18,7 +18,7 @@ public abstract class FluidTankSchematicFixMixin {
 	@Unique private int csf$heatRefreshTicks;
 	@Inject(method = "read(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/core/HolderLookup$Provider;Z)V", at = @At("TAIL"))
 	private void markPrintedTank(CompoundTag compound, Provider registries, boolean clientPacket, CallbackInfo ci) {
-		csf$printedTank = CSF.serverConfig.create.schematicBeDataFix && compound.contains("Uninitialized");
+		csf$printedTank = CSF.serverConfig.fix.fluidTankFix && compound.contains("Uninitialized");
 	}
 	@Inject(method = "updateConnectivity", at = @At("HEAD"), cancellable = true)
 	private void skipConnectivityWhilePlacing(CallbackInfo ci) {

@@ -1,7 +1,6 @@
 package io.github.forgestove.create_schematic_fix.foundation.mixin.create;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.simibubi.create.AllDataComponents;
-import com.simibubi.create.content.equipment.clipboard.ClipboardContent;
 import com.simibubi.create.content.equipment.clipboard.ClipboardEntry;
 import com.simibubi.create.content.schematics.cannon.MaterialChecklist;
 import com.simibubi.create.content.schematics.requirement.ItemRequirement;
@@ -27,6 +26,13 @@ import java.util.List;
 @Mixin(MaterialChecklist.class)
 public abstract class MaterialChecklistFluidFixMixin implements MaterialChecklistFluidAccess {
 	@Unique private final List<FluidStack> csf$requiredFluids = new ArrayList<>();
+	@Unique
+	private static MutableComponent csf$fluidEntry(FluidStack fluid, boolean forBook) {
+		var text = Component.empty();
+		text.append(fluid.getHoverName().copy().withStyle(ChatFormatting.BLUE));
+		text.append(Component.literal("\n x" + fluid.getAmount() + " mB" + (forBook ? "\n" : "")).withStyle(ChatFormatting.GRAY));
+		return text;
+	}
 	@Override
 	public List<FluidStack> csf$getRequiredFluids() {
 		return csf$requiredFluids;
@@ -37,7 +43,7 @@ public abstract class MaterialChecklistFluidFixMixin implements MaterialChecklis
 	}
 	@Inject(method = "require", at = @At("TAIL"))
 	private void addFluidRequirement(ItemRequirement requirement, CallbackInfo ci) {
-		if (!CSF.serverConfig.create.schematicBeDataFix || !CSF.serverConfig.create.schematicFluidPrint) return;
+		if (!CSF.serverConfig.extra.fluidPrint) return;
 		if (requirement.isEmpty() || requirement.isInvalid()) return;
 		for (var stackRequirement : requirement.getRequiredItems()) {
 			if (!(stackRequirement instanceof FluidStackRequirement fluidRequirement)) continue;
@@ -66,7 +72,7 @@ public abstract class MaterialChecklistFluidFixMixin implements MaterialChecklis
 				page = Component.empty();
 				count = 0;
 			}
-			page.append(fluidEntry(fluid, true));
+			page.append(csf$fluidEntry(fluid, true));
 			count++;
 		}
 		if (count > 0) pages.add(Filterable.passThrough(page));
@@ -92,17 +98,10 @@ public abstract class MaterialChecklistFluidFixMixin implements MaterialChecklis
 				pages.add(currentPage);
 				count = 0;
 			}
-			currentPage.add(new ClipboardEntry(false, fluidEntry(fluid, false)));
+			currentPage.add(new ClipboardEntry(false, csf$fluidEntry(fluid, false)));
 			count++;
 		}
 		result.set(AllDataComponents.CLIPBOARD_CONTENT, content.setPages(pages));
 		return result;
-	}
-	@Unique
-	private static MutableComponent fluidEntry(FluidStack fluid, boolean forBook) {
-		var text = Component.empty();
-		text.append(fluid.getHoverName().copy().withStyle(ChatFormatting.BLUE));
-		text.append(Component.literal("\n x" + fluid.getAmount() + " mB" + (forBook ? "\n" : "")).withStyle(ChatFormatting.GRAY));
-		return text;
 	}
 }

@@ -28,7 +28,7 @@ public abstract class SchematicRendererFluidFixMixin {
 	private BlockPos anchor;
 	@Inject(method = "render", at = @At("TAIL"))
 	private void renderSchematicFluids(PoseStack ms, SuperRenderTypeBuffer buffers, CallbackInfo ci) {
-		if (!CSF.serverConfig.create.schematicBeDataFix || !CSF.serverConfig.create.schematicFluidPrint) return;
+		if (!CSF.clientConfig.extra.fluidRender) return;
 		var level = schematic;
 		var bounds = level.getBounds();
 		var dispatcher = Minecraft.getInstance().getBlockRenderer();

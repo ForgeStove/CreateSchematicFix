@@ -68,7 +68,7 @@ public abstract class SchematicannonFluidFixMixin implements SchematicannonFluid
 	}
 	@Inject(method = "grabItemsFromAttachedInventories", at = @At("HEAD"), cancellable = true)
 	private void grabFluidFromAttachedHandlers(StackRequirement required, boolean simulate, CallbackInfoReturnable<Boolean> cir) {
-		if (!CSF.serverConfig.create.schematicBeDataFix || !CSF.serverConfig.create.schematicFluidPrint) return;
+		if (!CSF.serverConfig.extra.fluidPrint) return;
 		if (!(required instanceof FluidStackRequirement fluid)) return;
 		var self = (SchematicannonBlockEntity) (Object) this;
 		var success = csf$grabFluid(fluid.fluid, simulate);

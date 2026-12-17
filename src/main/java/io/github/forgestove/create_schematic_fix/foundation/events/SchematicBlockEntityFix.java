@@ -30,22 +30,27 @@ public final class SchematicBlockEntityFix {
 	@SubscribeEvent
 	private static void onCommonSetup(FMLCommonSetupEvent event) {
 		event.enqueueWork(() -> {
-			SafeNbtWriterRegistry.REGISTRY.register(AllBlockEntityTypes.FACTORY_PANEL.get(), SchematicBlockEntityFix::writeData);
-			SafeNbtWriterRegistry.REGISTRY.register(AllBlockEntityTypes.PACKAGE_FROGPORT.get(), SchematicBlockEntityFix::writeData);
+			SafeNbtWriterRegistry.REGISTRY.register(
+				AllBlockEntityTypes.FACTORY_PANEL.get(),
+				(be, tag, registries) -> writeData(be, tag, registries, CSF.serverConfig.fix.factoryPanelFix)
+			);
+			SafeNbtWriterRegistry.REGISTRY.register(
+				AllBlockEntityTypes.PACKAGE_FROGPORT.get(),
+				(be, tag, registries) -> writeData(be, tag, registries, CSF.serverConfig.fix.frogportFix)
+			);
 			SafeNbtWriterRegistry.REGISTRY.register(AllBlockEntityTypes.BELT.get(), SchematicBlockEntityFix::writeBeltData);
 			SafeNbtWriterRegistry.REGISTRY.register(AllBlockEntityTypes.FLUID_TANK.get(), SchematicBlockEntityFix::writeFluidTankData);
 			SafeNbtWriterRegistry.REGISTRY.register(AllBlockEntityTypes.ITEM_VAULT.get(), SchematicBlockEntityFix::writeVaultData);
 			SchematicRequirementRegistries.BLOCKS.register(
 				AllBlocks.POWERED_SHAFT.get(),
-				(state, be) -> CSF.serverConfig.create.schematicBeDataFix ? new ItemRequirement(
-					ItemUseType.CONSUME,
-					AllBlocks.SHAFT.asStack()
-				) : ItemRequirement.INVALID
+				(state, be) -> CSF.serverConfig.fix.poweredShaftFix
+					? new ItemRequirement(ItemUseType.CONSUME, AllBlocks.SHAFT.asStack())
+					: ItemRequirement.INVALID
 			);
 		});
 	}
-	private static void writeData(BlockEntity be, CompoundTag tag, Provider registries) {
-		if (!CSF.serverConfig.create.schematicBeDataFix) {
+	private static void writeData(BlockEntity be, CompoundTag tag, Provider registries, boolean enabled) {
+		if (!enabled) {
 			if (be instanceof SmartBlockEntity smart) smart.writeSafe(tag, registries);
 			return;
 		}
@@ -62,7 +67,7 @@ public final class SchematicBlockEntityFix {
 	}
 	private static void writeBeltData(BlockEntity be, CompoundTag tag, Provider registries) {
 		if (!(be instanceof BeltBlockEntity belt)) return;
-		if (!CSF.serverConfig.create.schematicBeDataFix) {
+		if (!CSF.serverConfig.fix.beltFix) {
 			belt.writeSafe(tag, registries);
 			return;
 		}
@@ -81,7 +86,7 @@ public final class SchematicBlockEntityFix {
 	private static void writeFluidTankData(BlockEntity be, CompoundTag tag, Provider registries) {
 		if (!(be instanceof FluidTankBlockEntity tank)) return;
 		tank.writeSafe(tag, registries);
-		if (!CSF.serverConfig.create.schematicBeDataFix) return;
+		if (!CSF.serverConfig.fix.fluidTankFix) return;
 		tag.putBoolean("Uninitialized", true);
 		tag.putInt("Size", 1);
 		tag.putInt("Height", 1);
@@ -89,7 +94,7 @@ public final class SchematicBlockEntityFix {
 	}
 	private static void writeVaultData(BlockEntity be, CompoundTag tag, Provider registries) {
 		if (!(be instanceof ItemVaultBlockEntity vault)) return;
-		if (!CSF.serverConfig.create.schematicBeDataFix) {
+		if (!CSF.serverConfig.fix.itemVaultFix) {
 			vault.writeSafe(tag, registries);
 			return;
 		}

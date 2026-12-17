@@ -19,7 +19,7 @@ public final class FluidRequirementHelper {
 		return null;
 	}
 	public static ItemRequirement addFluidRequirement(BlockState state, ItemRequirement original) {
-		if (!CSF.serverConfig.create.schematicBeDataFix || !CSF.serverConfig.create.schematicFluidPrint) return original;
+		if (!CSF.serverConfig.extra.fluidPrint) return original;
 		var fluid = getRequiredFluid(state);
 		if (fluid == null) return original;
 		ItemRequirement fluidRequirement = new ItemRequirement(new FluidStackRequirement(fluid));

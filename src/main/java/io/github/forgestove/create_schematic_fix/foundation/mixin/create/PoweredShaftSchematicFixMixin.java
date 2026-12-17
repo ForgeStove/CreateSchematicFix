@@ -25,7 +25,7 @@ public abstract class PoweredShaftSchematicFixMixin {
 		CompoundTag data,
 		CallbackInfo ci
 	) {
-		if (!CSF.serverConfig.create.schematicBeDataFix) return;
+		if (!CSF.serverConfig.fix.poweredShaftFix) return;
 		if (!(state.getBlock() instanceof PoweredShaftBlock)) return;
 		var shaft = AllBlocks.SHAFT.getDefaultState()
 			.setValue(BlockStateProperties.AXIS, state.getValue(BlockStateProperties.AXIS))

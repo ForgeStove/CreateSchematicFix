@@ -37,7 +37,7 @@ public abstract class ChainConveyorSchematicFixMixin {
 	}
 	@Inject(method = "getRequiredItems", at = @At("HEAD"), cancellable = true)
 	private void requireChainsForConnections(BlockState state, CallbackInfoReturnable<ItemRequirement> cir) {
-		if (!CSF.serverConfig.create.schematicBeDataFix) return;
+		if (!CSF.serverConfig.fix.chainConveyorFix) return;
 		var totalCost = 0;
 		for (var pos : csf$validConnections(connections)) totalCost += ChainConveyorBlockEntity.getChainCost(pos);
 		if (totalCost <= 0) return;
@@ -49,7 +49,7 @@ public abstract class ChainConveyorSchematicFixMixin {
 	)
 	)
 	private void dropPendingConnections(CompoundTag compound, Provider registries, boolean clientPacket, CallbackInfo ci) {
-		if (!CSF.serverConfig.create.schematicBeDataFix) return;
+		if (!CSF.serverConfig.fix.chainConveyorFix) return;
 		var self = (ChainConveyorBlockEntity) (Object) this;
 		var level = self.getLevel();
 		if (level == null || level.isClientSide) return;
@@ -65,7 +65,7 @@ public abstract class ChainConveyorSchematicFixMixin {
 		method = "read(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/core/HolderLookup$Provider;Z)V", at = @At("TAIL")
 	)
 	private void restoreReciprocalConnections(CompoundTag compound, Provider registries, boolean clientPacket, CallbackInfo ci) {
-		if (!CSF.serverConfig.create.schematicBeDataFix) return;
+		if (!CSF.serverConfig.fix.chainConveyorFix) return;
 		var self = (ChainConveyorBlockEntity) (Object) this;
 		var level = self.getLevel();
 		if (level == null || level.isClientSide) return;

@@ -38,7 +38,7 @@ public abstract class SchematicannonBeltDyeFixMixin {
 		Operation<Void> original
 	) {
 		original.call(self, target, state, length, casings);
-		if (!CSF.serverConfig.create.schematicBeDataFix) return;
+		if (!CSF.serverConfig.fix.beltFix) return;
 		var template = ((SchematicannonBeltDyeFixMixin) (Object) self).csf$template;
 		if (template == null) return;
 		var level = template.getLevel();

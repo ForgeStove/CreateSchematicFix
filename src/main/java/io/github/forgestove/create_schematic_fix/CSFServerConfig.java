@@ -4,10 +4,20 @@ import io.github.forgestove.flexconfig.api.annotation.Category;
 import io.github.forgestove.flexconfig.api.annotation.Config;
 @Config(value = CSF.ID, type = ConfigType.SERVER)
 public class CSFServerConfig {
-	@Category public Create create = new Create();
-	public static class Create {
-		public boolean schematicBeDataFix = true;
-		public boolean schematicCoordinateFix = true;
-		public boolean schematicFluidPrint = true;
+	@Category public Fix fix = new Fix();
+	@Category public Extra extra = new Extra();
+	public static class Fix {
+		public boolean coordinateFix = true;
+		public boolean factoryPanelFix = true;
+		public boolean frogportFix = true;
+		public boolean mechanicalArmFix = true;
+		public boolean chainConveyorFix = true;
+		public boolean poweredShaftFix = true;
+		public boolean fluidTankFix = true;
+		public boolean itemVaultFix = true;
+		public boolean beltFix = true;
+	}
+	public static class Extra {
+		public boolean fluidPrint = true;
 	}
 }

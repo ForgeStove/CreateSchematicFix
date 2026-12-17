@@ -33,7 +33,7 @@ public abstract class FactoryPanelTransformMixin implements TransformableBlockEn
 	}
 	@Override
 	public void transform(BlockEntity blockEntity, StructureTransform transform) {
-		if (!CSF.serverConfig.create.schematicCoordinateFix || !csf$relativePositions) return;
+		if (!CSF.serverConfig.fix.coordinateFix || !csf$relativePositions) return;
 		BlockPos origin = blockEntity.getBlockPos();
 		for (FactoryPanelBehaviour behaviour : panels.values()) {
 			if (!behaviour.active) continue;

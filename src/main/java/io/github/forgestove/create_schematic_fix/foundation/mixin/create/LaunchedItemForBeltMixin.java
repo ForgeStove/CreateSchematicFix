@@ -58,7 +58,7 @@ public abstract class LaunchedItemForBeltMixin implements ForBeltDataExtension {
 	}
 	@Inject(method = "place", at = @At("TAIL"))
 	private void applyBeltData(Level world, CallbackInfo ci) {
-		if (!CSF.serverConfig.create.schematicBeDataFix || csf$colors == null && csf$covered == null) return;
+		if (!CSF.serverConfig.fix.beltFix || csf$colors == null && csf$covered == null) return;
 		var self = (ForBelt) (Object) this;
 		var state = self.state;
 		var offset = BeltBlock.nextSegmentPosition(state, BlockPos.ZERO, state.getValue(BeltBlock.PART) == BeltPart.START);

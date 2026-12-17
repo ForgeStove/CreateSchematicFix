@@ -17,11 +17,13 @@ public abstract class BlockHelperWaterloggedFixMixin {
 		ordinal = 1
 	)
 	)
-	@SuppressWarnings({"rawtypes", "unchecked"})
-	private static Object keepWaterlogged(BlockState state, Property property, Comparable value, Operation<Object> original) {
-		if (CSF.serverConfig.create.schematicBeDataFix
-			&& CSF.serverConfig.create.schematicFluidPrint
-			&& property == BlockStateProperties.WATERLOGGED) return state;
+	private static <T extends Comparable<T>> Object keepWaterlogged(
+		BlockState state,
+		Property<T> property,
+		T value,
+		Operation<Object> original
+	) {
+		if (CSF.serverConfig.extra.fluidPrint && property == BlockStateProperties.WATERLOGGED) return state;
 		return original.call(state, property, value);
 	}
 }

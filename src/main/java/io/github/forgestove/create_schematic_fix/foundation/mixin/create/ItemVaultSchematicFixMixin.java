@@ -17,7 +17,7 @@ public abstract class ItemVaultSchematicFixMixin implements TransformableBlockEn
 	@Shadow protected BlockPos lastKnownPos;
 	@Override
 	public void transform(BlockEntity be, StructureTransform transform) {
-		if (!CSF.serverConfig.create.schematicBeDataFix || lastKnownPos == null) return;
+		if (!CSF.serverConfig.fix.itemVaultFix || lastKnownPos == null) return;
 		var base = ((ItemVaultBlockEntity) (Object) this).getBlockPos();
 		if (controller != null) controller = base.offset(transform.applyWithoutOffset(controller.subtract(lastKnownPos)));
 		lastKnownPos = base;

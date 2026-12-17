@@ -18,7 +18,7 @@ public abstract class SchematicExportCoordinateFixMixin {
 	)
 	private static CompoundTag makeGaugePositionsRelative(StructureTemplate template, CompoundTag tag, Operation<CompoundTag> original) {
 		CompoundTag result = original.call(template, tag);
-		if (CSF.serverConfig.create.schematicCoordinateFix) SchematicBlockEntityFix.makeGaugePositionsRelative(result);
+		if (CSF.serverConfig.fix.coordinateFix) SchematicBlockEntityFix.makeGaugePositionsRelative(result);
 		return result;
 	}
 }

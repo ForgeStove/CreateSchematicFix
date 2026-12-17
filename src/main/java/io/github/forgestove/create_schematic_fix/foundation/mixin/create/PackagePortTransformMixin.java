@@ -14,7 +14,7 @@ public abstract class PackagePortTransformMixin implements TransformableBlockEnt
 	@Shadow public PackagePortTarget target;
 	@Override
 	public void transform(BlockEntity blockEntity, StructureTransform transform) {
-		if (!CSF.serverConfig.create.schematicCoordinateFix) return;
+		if (!CSF.serverConfig.fix.coordinateFix) return;
 		if (!(blockEntity.getLevel() instanceof SchematicLevel)) return;
 		if (target == null) return;
 		target.relativePos = transform.applyWithoutOffset(target.relativePos);

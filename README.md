@@ -10,23 +10,34 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-Create: Schematic Fix is a Minecraft mod that fixes blueprint saving and printing in Create. Factory gauge connections, frogport targets,
-chain conveyor links, mechanical arm interaction points, and belt colors and covers all survive being saved to a schematic and printed by a
-schematicannon. All fixes run on the server, and clients can join without installing the mod.
+Create: Schematic Fix is a Minecraft mod that fixes and enhances blueprint saving and printing in Create. Every feature can be toggled
+independently in the config. It must be installed on both the client and the server.
 
 ## Installation
 
-Create: Schematic Fix requires NeoForge and Create. Place the jar in the `mods` folder of your server. In single-player, install it on the
-client as usual; the integrated server loads it there. Existing schematics that were saved by vanilla Create do not contain the extra
-coordinate data, so save them again after installing the mod to get the coordinate fixes.
+Create: Schematic Fix requires NeoForge and Create. Place the jar in the `mods` folder of both the server and the client. Existing
+schematics that were saved by vanilla Create do not contain the extra coordinate data, so save the blueprints again after installing the mod to
+get the coordinate fixes.
 
 ## Configuration
 
-The config is stored in the server-side config file.
-
 ### Server
 
-| Category | Option                          | Description                                                                                                                                                       |
-|----------|---------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Create   | Blueprint block entity data fix | Keeps full configuration data for factory gauges, frogports, chain conveyors, and mechanical arms when saving and printing blueprints, as well as belt colors and covers when the schematicannon prints belts |
-| Create   | Blueprint coordinate transform  | Stores factory gauge connections relative to the gauge when saving a schematic, and rotates, mirrors, and translates factory gauge and frogport target coordinates when printing |
+| Category | Option                               | Description                                                                                                                       |
+|----------|--------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------|
+| Fix      | Blueprint coordinate transform fix   | Adjusts mechanical crafter orientation and factory gauge/frogport connection targets after blueprints are rotated or mirrored     |
+| Fix      | Factory panel data fix               | Keeps full configuration data when printing factory panels                                                                        |
+| Fix      | Package frogport data fix            | Keeps full configuration data when printing package frogports                                                                     |
+| Fix      | Mechanical arm interaction point fix | Keeps interaction point configuration when printing mechanical arms and defers initialization until target chunks are loaded      |
+| Fix      | Chain conveyor fix                   | Keeps and restores reciprocal connections and adds chain requirements when printing chain conveyors                               |
+| Fix      | Powered shaft printing fix           | Fixes powered shafts not being placed correctly and their materials not being counted when printing blueprints                    |
+| Fix      | Fluid tank printing fix              | Resets size and initialization state when printing fluid tanks and skips connectivity updates while placing                       |
+| Fix      | Item vault printing fix              | Keeps controller and size information when printing item vaults and corrects the controller position when transforming structures |
+| Fix      | Belt data fix                        | Keeps belt dye and covering states when printing belts                                                                            |
+| Extra    | Blueprint fluid printing             | Allows the schematicannon to draw fluids from adjacent fluid containers or fluid items to print fluids from blueprints            |
+
+### Client
+
+| Category | Option                            | Description                          |
+|----------|-----------------------------------|--------------------------------------|
+| Extra    | Blueprint preview fluid rendering | Renders fluids in blueprint previews |

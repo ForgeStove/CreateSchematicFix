@@ -15,7 +15,7 @@ public abstract class MechanicalCrafterMirrorFixMixin extends HorizontalKineticB
 	@Override
 	public @NotNull BlockState mirror(BlockState state, Mirror mirror) {
 		state = super.mirror(state, mirror);
-		if (mirror == Mirror.NONE || !CSF.serverConfig.create.schematicCoordinateFix) return state;
+		if (mirror == Mirror.NONE || !CSF.serverConfig.fix.coordinateFix) return state;
 		var pointing = state.getValue(MechanicalCrafterBlock.POINTING);
 		if (pointing == Pointing.LEFT) return state.setValue(MechanicalCrafterBlock.POINTING, Pointing.RIGHT);
 		if (pointing == Pointing.RIGHT) return state.setValue(MechanicalCrafterBlock.POINTING, Pointing.LEFT);
