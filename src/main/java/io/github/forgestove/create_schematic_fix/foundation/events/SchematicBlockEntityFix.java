@@ -3,9 +3,11 @@ import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.api.schematic.nbt.SafeNbtWriterRegistry;
 import com.simibubi.create.api.schematic.requirement.SchematicRequirementRegistries;
+import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 import com.simibubi.create.content.kinetics.belt.BeltBlock;
 import com.simibubi.create.content.kinetics.belt.BeltBlockEntity;
 import com.simibubi.create.content.kinetics.belt.BeltSlope;
+import com.simibubi.create.content.logistics.vault.ItemVaultBlockEntity;
 import com.simibubi.create.content.schematics.requirement.ItemRequirement;
 import com.simibubi.create.content.schematics.requirement.ItemRequirement.ItemUseType;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
@@ -31,6 +33,8 @@ public final class SchematicBlockEntityFix {
 			SafeNbtWriterRegistry.REGISTRY.register(AllBlockEntityTypes.FACTORY_PANEL.get(), SchematicBlockEntityFix::writeData);
 			SafeNbtWriterRegistry.REGISTRY.register(AllBlockEntityTypes.PACKAGE_FROGPORT.get(), SchematicBlockEntityFix::writeData);
 			SafeNbtWriterRegistry.REGISTRY.register(AllBlockEntityTypes.BELT.get(), SchematicBlockEntityFix::writeBeltData);
+			SafeNbtWriterRegistry.REGISTRY.register(AllBlockEntityTypes.FLUID_TANK.get(), SchematicBlockEntityFix::writeFluidTankData);
+			SafeNbtWriterRegistry.REGISTRY.register(AllBlockEntityTypes.ITEM_VAULT.get(), SchematicBlockEntityFix::writeVaultData);
 			SchematicRequirementRegistries.BLOCKS.register(
 				AllBlocks.POWERED_SHAFT.get(),
 				(state, be) -> CSF.serverConfig.create.schematicBeDataFix ? new ItemRequirement(
@@ -73,6 +77,25 @@ public final class SchematicBlockEntityFix {
 			data.putBoolean("Covered", covered);
 		}
 		tag.merge(data);
+	}
+	private static void writeFluidTankData(BlockEntity be, CompoundTag tag, Provider registries) {
+		if (!(be instanceof FluidTankBlockEntity tank)) return;
+		tank.writeSafe(tag, registries);
+		if (!CSF.serverConfig.create.schematicBeDataFix) return;
+		tag.putBoolean("Uninitialized", true);
+		tag.putInt("Size", 1);
+		tag.putInt("Height", 1);
+		if (!tag.contains("Window")) tag.putBoolean("Window", true);
+	}
+	private static void writeVaultData(BlockEntity be, CompoundTag tag, Provider registries) {
+		if (!(be instanceof ItemVaultBlockEntity vault)) return;
+		if (!CSF.serverConfig.create.schematicBeDataFix) {
+			vault.writeSafe(tag, registries);
+			return;
+		}
+		tag.putBoolean("Uninitialized", true);
+		tag.putInt("Size", 1);
+		tag.putInt("Length", 1);
 	}
 	public static void makeGaugePositionsRelative(CompoundTag templateTag) {
 		ListTag palette = templateTag.getList("palette", Tag.TAG_COMPOUND);

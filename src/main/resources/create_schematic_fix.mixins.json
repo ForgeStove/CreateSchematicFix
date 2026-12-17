@@ -7,6 +7,7 @@
 		"create.ArmSchematicFixMixin",
 		"create.ChainConveyorSchematicFixMixin",
 		"create.FactoryPanelTransformMixin",
+		"create.FluidTankSchematicFixMixin",
 		"create.LaunchedItemForBeltMixin",
 		"create.PackagePortTransformMixin",
 		"create.PoweredShaftSchematicFixMixin",
