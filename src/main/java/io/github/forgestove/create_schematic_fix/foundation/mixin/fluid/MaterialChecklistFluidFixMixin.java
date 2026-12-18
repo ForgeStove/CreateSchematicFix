@@ -1,4 +1,4 @@
-package io.github.forgestove.create_schematic_fix.foundation.mixin.create;
+package io.github.forgestove.create_schematic_fix.foundation.mixin.fluid;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.simibubi.create.AllDataComponents;
 import com.simibubi.create.content.equipment.clipboard.ClipboardEntry;
@@ -32,10 +32,6 @@ public abstract class MaterialChecklistFluidFixMixin implements MaterialChecklis
 		text.append(fluid.getHoverName().copy().withStyle(ChatFormatting.BLUE));
 		text.append(Component.literal("\n x" + fluid.getAmount() + " mB" + (forBook ? "\n" : "")).withStyle(ChatFormatting.GRAY));
 		return text;
-	}
-	@Override
-	public List<FluidStack> csf$getRequiredFluids() {
-		return csf$requiredFluids;
 	}
 	@Override
 	public void csf$clearRequiredFluids() {

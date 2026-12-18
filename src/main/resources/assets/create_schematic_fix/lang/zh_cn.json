@@ -21,6 +21,8 @@
 	"create_schematic_fix.config.option.fix.itemVaultFix.tooltip": "蓝图打印物品保险库时保留控制器与尺寸信息，变换结构时修正控制器坐标",
 	"create_schematic_fix.config.option.fix.mechanicalArmFix": "机械臂交互点修复",
 	"create_schematic_fix.config.option.fix.mechanicalArmFix.tooltip": "蓝图打印机械臂时保留交互点配置，目标区块未加载时延迟初始化",
+	"create_schematic_fix.config.option.fix.packagerFix": "打包机激活状态修复",
+	"create_schematic_fix.config.option.fix.packagerFix.tooltip": "蓝图打印打包机、理包机及其所有扩展变体时保留红石激活状态",
 	"create_schematic_fix.config.option.fix.poweredShaftFix": "动力曲柄打印修复",
 	"create_schematic_fix.config.option.fix.poweredShaftFix.tooltip": "修复蓝图打印动力曲柄时无法正常放置，并且不计算材料需求的问题"
 }

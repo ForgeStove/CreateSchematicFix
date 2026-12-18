@@ -1,5 +1,4 @@
 package io.github.forgestove.create_schematic_fix.foundation.util;
-import com.simibubi.create.content.schematics.requirement.ItemRequirement;
 import com.simibubi.create.content.schematics.requirement.ItemRequirement.ItemUseType;
 import com.simibubi.create.content.schematics.requirement.ItemRequirement.StackRequirement;
 import net.minecraft.world.item.Item;

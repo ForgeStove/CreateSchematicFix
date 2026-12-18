@@ -1,4 +1,4 @@
-package io.github.forgestove.create_schematic_fix.foundation.mixin.create;
+package io.github.forgestove.create_schematic_fix.foundation.mixin.common;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.simibubi.create.foundation.utility.BlockHelper;

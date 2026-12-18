@@ -1,4 +1,4 @@
-package io.github.forgestove.create_schematic_fix.foundation.mixin.create;
+package io.github.forgestove.create_schematic_fix.foundation.mixin.fix.arm;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.mechanicalArm.AllArmInteractionPointTypes.BlazeBurnerPoint;
 import com.simibubi.create.content.kinetics.mechanicalArm.ArmBlockEntity;

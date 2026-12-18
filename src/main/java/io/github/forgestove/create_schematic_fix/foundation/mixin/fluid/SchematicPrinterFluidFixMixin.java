@@ -1,4 +1,4 @@
-package io.github.forgestove.create_schematic_fix.foundation.mixin.create;
+package io.github.forgestove.create_schematic_fix.foundation.mixin.fluid;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -15,12 +15,6 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(SchematicPrinter.class)
 public abstract class SchematicPrinterFluidFixMixin {
 	@Shadow private SchematicLevel blockReader;
-	@ModifyReturnValue(method = "getCurrentRequirement", at = @At("RETURN"))
-	private ItemRequirement addFluidRequirement(ItemRequirement original) {
-		BlockPos target = ((SchematicPrinter) (Object) this).getCurrentTarget();
-		if (target == null) return original;
-		return FluidRequirementHelper.addFluidRequirement(blockReader.getBlockState(target), original);
-	}
 	@WrapOperation(
 		method = "markAllBlockRequirements", at = @At(
 		value = "INVOKE",
@@ -29,5 +23,11 @@ public abstract class SchematicPrinterFluidFixMixin {
 	)
 	private static ItemRequirement addFluidChecklist(BlockState state, BlockEntity be, Operation<ItemRequirement> original) {
 		return FluidRequirementHelper.addFluidRequirement(state, original.call(state, be));
+	}
+	@ModifyReturnValue(method = "getCurrentRequirement", at = @At("RETURN"))
+	private ItemRequirement addFluidRequirement(ItemRequirement original) {
+		BlockPos target = ((SchematicPrinter) (Object) this).getCurrentTarget();
+		if (target == null) return original;
+		return FluidRequirementHelper.addFluidRequirement(blockReader.getBlockState(target), original);
 	}
 }

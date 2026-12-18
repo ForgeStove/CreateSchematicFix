@@ -1,4 +1,4 @@
-package io.github.forgestove.create_schematic_fix.foundation.mixin.create;
+package io.github.forgestove.create_schematic_fix.foundation.mixin.fix.itemvault;
 import com.simibubi.create.api.contraption.transformable.TransformableBlockEntity;
 import com.simibubi.create.content.contraptions.StructureTransform;
 import com.simibubi.create.content.logistics.vault.ItemVaultBlockEntity;

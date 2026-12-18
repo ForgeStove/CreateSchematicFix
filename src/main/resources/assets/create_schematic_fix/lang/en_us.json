@@ -21,6 +21,8 @@
 	"create_schematic_fix.config.option.fix.itemVaultFix.tooltip": "Keeps controller and size information when printing item vaults and corrects the controller position when transforming structures",
 	"create_schematic_fix.config.option.fix.mechanicalArmFix": "Mechanical arm interaction point fix",
 	"create_schematic_fix.config.option.fix.mechanicalArmFix.tooltip": "Keeps interaction point configuration when printing mechanical arms and defers initialization until target chunks are loaded",
+	"create_schematic_fix.config.option.fix.packagerFix": "Packager activation fix",
+	"create_schematic_fix.config.option.fix.packagerFix.tooltip": "Keeps the redstone-powered state when printing packagers, repackagers and their addon variants",
 	"create_schematic_fix.config.option.fix.poweredShaftFix": "Powered shaft printing fix",
 	"create_schematic_fix.config.option.fix.poweredShaftFix.tooltip": "Fixes powered shafts not being placed correctly and their materials not being counted when printing blueprints"
 }

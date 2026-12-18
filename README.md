@@ -34,6 +34,7 @@ get the coordinate fixes.
 | Fix      | Fluid tank printing fix              | Resets size and initialization state when printing fluid tanks and skips connectivity updates while placing                       |
 | Fix      | Item vault printing fix              | Keeps controller and size information when printing item vaults and corrects the controller position when transforming structures |
 | Fix      | Belt data fix                        | Keeps belt dye and covering states when printing belts                                                                            |
+| Fix      | Packager activation fix              | Keeps the redstone-powered state when printing packagers, repackagers and their addon variants                                    |
 | Extra    | Blueprint fluid printing             | Allows the schematicannon to draw fluids from adjacent fluid containers or fluid items to print fluids from blueprints            |
 
 ### Client

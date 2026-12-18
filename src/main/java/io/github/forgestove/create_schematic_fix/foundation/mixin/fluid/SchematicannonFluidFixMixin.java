@@ -1,14 +1,11 @@
-package io.github.forgestove.create_schematic_fix.foundation.mixin.create;
+package io.github.forgestove.create_schematic_fix.foundation.mixin.fluid;
 import com.simibubi.create.content.schematics.cannon.SchematicannonBlockEntity;
 import com.simibubi.create.content.schematics.requirement.ItemRequirement.StackRequirement;
 import io.github.forgestove.create_schematic_fix.CSF;
 import io.github.forgestove.create_schematic_fix.foundation.util.FluidStackRequirement;
 import io.github.forgestove.create_schematic_fix.foundation.util.MaterialChecklistFluidAccess;
-import io.github.forgestove.create_schematic_fix.foundation.util.SchematicannonFluidExtension;
 import net.createmod.catnip.data.Iterate;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup.Provider;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -26,16 +23,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Objects;
 @Mixin(SchematicannonBlockEntity.class)
-public abstract class SchematicannonFluidFixMixin implements SchematicannonFluidExtension {
+public abstract class SchematicannonFluidFixMixin {
 	@Unique private final List<IFluidHandler> csf$attachedFluidHandlers = new ArrayList<>();
-	@Unique private FluidStack csf$missingFluid = FluidStack.EMPTY;
-	@Override
-	public FluidStack csf$getMissingFluid() {
-		return csf$missingFluid;
-	}
 	@Inject(method = "findInventories", at = @At("TAIL"))
 	private void findFluidHandlers(CallbackInfo ci) {
 		var self = (SchematicannonBlockEntity) (Object) this;
@@ -43,23 +37,14 @@ public abstract class SchematicannonFluidFixMixin implements SchematicannonFluid
 		var level = self.getLevel();
 		if (level == null) return;
 		var worldPosition = self.getBlockPos();
+		var seen = Collections.newSetFromMap(new IdentityHashMap<>());
 		for (Direction facing : Iterate.directions) {
 			if (!level.isLoaded(worldPosition.relative(facing))) continue;
 			BlockEntity blockEntity = level.getBlockEntity(worldPosition.relative(facing));
 			if (blockEntity == null) continue;
 			var capability = level.getCapability(FluidHandler.BLOCK, blockEntity.getBlockPos(), facing.getOpposite());
-			if (capability != null) csf$attachedFluidHandlers.add(capability);
+			if (capability != null && seen.add(capability)) csf$attachedFluidHandlers.add(capability);
 		}
-	}
-	@Inject(method = "write(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/core/HolderLookup$Provider;Z)V", at = @At("TAIL"))
-	private void writeMissingFluid(CompoundTag compound, Provider registries, boolean clientPacket, CallbackInfo ci) {
-		if (!csf$missingFluid.isEmpty()) compound.put("MissingFluid", csf$missingFluid.saveOptional(registries));
-	}
-	@Inject(method = "read(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/core/HolderLookup$Provider;Z)V", at = @At("TAIL"))
-	private void readMissingFluid(CompoundTag compound, Provider registries, boolean clientPacket, CallbackInfo ci) {
-		csf$missingFluid = compound.contains("MissingFluid")
-			? FluidStack.parseOptional(registries, compound.getCompound("MissingFluid"))
-			: FluidStack.EMPTY;
 	}
 	@Inject(method = "updateChecklist", at = @At("HEAD"))
 	private void clearChecklistFluids(CallbackInfo ci) {
@@ -70,13 +55,7 @@ public abstract class SchematicannonFluidFixMixin implements SchematicannonFluid
 	private void grabFluidFromAttachedHandlers(StackRequirement required, boolean simulate, CallbackInfoReturnable<Boolean> cir) {
 		if (!CSF.serverConfig.extra.fluidPrint) return;
 		if (!(required instanceof FluidStackRequirement fluid)) return;
-		var self = (SchematicannonBlockEntity) (Object) this;
-		var success = csf$grabFluid(fluid.fluid, simulate);
-		if (simulate) {
-			if (success) csf$missingFluid = FluidStack.EMPTY;
-			else if (!self.skipMissing) csf$missingFluid = fluid.fluid.copy();
-		} else if (success) csf$missingFluid = FluidStack.EMPTY;
-		cir.setReturnValue(success);
+		cir.setReturnValue(csf$grabFluid(fluid.fluid, simulate));
 	}
 	@Unique
 	private boolean csf$grabFluid(FluidStack required, boolean simulate) {

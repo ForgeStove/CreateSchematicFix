@@ -1,4 +1,4 @@
-package io.github.forgestove.create_schematic_fix.foundation.mixin.create;
+package io.github.forgestove.create_schematic_fix.foundation.mixin.fix.factory;
 import com.simibubi.create.api.contraption.transformable.TransformableBlockEntity;
 import com.simibubi.create.content.contraptions.StructureTransform;
 import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBehaviour;
@@ -7,7 +7,7 @@ import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlockEntit
 import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelConnection;
 import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelPosition;
 import io.github.forgestove.create_schematic_fix.CSF;
-import io.github.forgestove.create_schematic_fix.foundation.events.SchematicBlockEntityFix;
+import io.github.forgestove.create_schematic_fix.foundation.events.fix.FactoryGaugeFix;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.nbt.CompoundTag;
@@ -29,7 +29,7 @@ public abstract class FactoryPanelTransformMixin implements TransformableBlockEn
 	@Unique private boolean csf$relativePositions;
 	@Inject(method = "read", at = @At("HEAD"))
 	private void readRelativeMarker(CompoundTag tag, Provider registries, boolean clientPacket, CallbackInfo ci) {
-		csf$relativePositions = tag.getBoolean(SchematicBlockEntityFix.RELATIVE_POSITIONS_KEY);
+		csf$relativePositions = tag.getBoolean(FactoryGaugeFix.RELATIVE_POSITIONS_KEY);
 	}
 	@Override
 	public void transform(BlockEntity blockEntity, StructureTransform transform) {

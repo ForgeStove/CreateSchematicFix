@@ -1,4 +1,4 @@
-package io.github.forgestove.create_schematic_fix.foundation.mixin.create;
+package io.github.forgestove.create_schematic_fix.foundation.mixin.fix.belt;
 import com.simibubi.create.content.kinetics.belt.BeltBlock;
 import com.simibubi.create.content.kinetics.belt.BeltBlockEntity;
 import com.simibubi.create.content.kinetics.belt.BeltPart;
@@ -22,43 +22,22 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.Optional;
 @Mixin(ForBelt.class)
 public abstract class LaunchedItemForBeltMixin implements ForBeltDataExtension {
-	@Unique private DyeColor[] csf$colors;
-	@Unique private boolean[] csf$covered;
+	@Unique private DyeColor csf$color;
 	@Override
-	public void csf$setData(DyeColor[] colors, boolean[] covered) {
-		csf$colors = colors;
-		csf$covered = covered;
+	public void csf$setColor(DyeColor color) {
+		csf$color = color;
 	}
 	@Inject(method = "serializeNBT", at = @At("TAIL"))
 	private void writeBeltData(Provider registries, CallbackInfoReturnable<CompoundTag> cir) {
-		var tag = cir.getReturnValue();
-		if (csf$colors != null) {
-			var ids = new int[csf$colors.length];
-			for (var i = 0; i < ids.length; i++) ids[i] = csf$colors[i] == null ? -1 : csf$colors[i].getId();
-			tag.putIntArray("Colors", ids);
-		}
-		if (csf$covered != null) {
-			var bytes = new byte[csf$covered.length];
-			for (var i = 0; i < bytes.length; i++) bytes[i] = (byte) (csf$covered[i] ? 1 : 0);
-			tag.putByteArray("Covered", bytes);
-		}
+		if (csf$color != null) cir.getReturnValue().putInt("Dye", csf$color.getId());
 	}
 	@Inject(method = "readNBT", at = @At("TAIL"))
 	private void readBeltData(CompoundTag nbt, Provider registries, HolderGetter<Block> holderGetter, CallbackInfo ci) {
-		if (nbt.contains("Colors")) {
-			var ids = nbt.getIntArray("Colors");
-			csf$colors = new DyeColor[ids.length];
-			for (var i = 0; i < ids.length; i++) csf$colors[i] = ids[i] < 0 ? null : DyeColor.byId(ids[i]);
-		}
-		if (nbt.contains("Covered")) {
-			var bytes = nbt.getByteArray("Covered");
-			csf$covered = new boolean[bytes.length];
-			for (var i = 0; i < bytes.length; i++) csf$covered[i] = bytes[i] != 0;
-		}
+		if (nbt.contains("Dye")) csf$color = DyeColor.byId(nbt.getInt("Dye"));
 	}
 	@Inject(method = "place", at = @At("TAIL"))
 	private void applyBeltData(Level world, CallbackInfo ci) {
-		if (!CSF.serverConfig.fix.beltFix || csf$colors == null && csf$covered == null) return;
+		if (!CSF.serverConfig.fix.beltFix) return;
 		var self = (ForBelt) (Object) this;
 		var state = self.state;
 		var offset = BeltBlock.nextSegmentPosition(state, BlockPos.ZERO, state.getValue(BeltBlock.PART) == BeltPart.START);
@@ -66,12 +45,13 @@ public abstract class LaunchedItemForBeltMixin implements ForBeltDataExtension {
 		for (var segment = 0; segment < self.length; segment++) {
 			var pos = self.target.offset(offset.getX() * segment, offset.getY() * segment, offset.getZ() * segment);
 			if (!(world.getBlockEntity(pos) instanceof BeltBlockEntity belt)) continue;
-			if (csf$colors != null && segment < csf$colors.length && csf$colors[segment] != null) {
-				belt.color = Optional.of(csf$colors[segment]);
+			if (csf$color != null) {
+				belt.color = Optional.of(csf$color);
 				belt.setChanged();
 				belt.sendData();
 			}
-			if (csf$covered != null && segment < csf$covered.length) belt.setCovered(csf$covered[segment]);
+			var segmentState = world.getBlockState(pos);
+			if (segmentState.getBlock() instanceof BeltBlock beltBlock) beltBlock.updateCoverProperty(world, pos, segmentState);
 		}
 	}
 }
