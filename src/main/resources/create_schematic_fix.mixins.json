@@ -17,6 +17,7 @@
 		"fix.frogport.PackagePortTransformMixin",
 		"fix.itemvault.ItemVaultSchematicFixMixin",
 		"fix.poweredshaft.PoweredShaftSchematicFixMixin",
+		"fluid.BlockHelperFluidPrintFixMixin",
 		"fluid.BlockHelperWaterloggedFixMixin",
 		"fluid.MaterialChecklistFluidFixMixin",
 		"fluid.SchematicannonFluidFixMixin",
