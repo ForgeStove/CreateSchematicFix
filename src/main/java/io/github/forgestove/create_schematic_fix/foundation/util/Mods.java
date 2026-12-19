@@ -6,25 +6,24 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
 import net.neoforged.fml.loading.LoadingModList;
 
 import java.util.Locale;
 import java.util.Optional;
 import java.util.function.Supplier;
 public enum Mods {
-	csf(CSF.ID),
 	create,
-	sable;
-	private final String id;
-	private volatile boolean loaded;
+	csf(CSF.ID),
+	fluidlogistics,
+	;
+	public final String id;
 	Mods() {
 		id = name().toLowerCase(Locale.ROOT);
 	}
 	Mods(String id) {
 		this.id = id;
-	}
-	public String id() {
-		return id;
 	}
 	public Block getBlock(String id) {
 		return BuiltInRegistries.BLOCK.get(rl(id));
@@ -35,14 +34,20 @@ public enum Mods {
 	public Item getItem(String id) {
 		return BuiltInRegistries.ITEM.get(rl(id));
 	}
+	public Fluid getFluid(String id) {
+		return BuiltInRegistries.FLUID.get(rl(id));
+	}
 	public boolean contains(ItemLike entry) {
 		if (!isLoaded()) return false;
 		Item asItem = entry.asItem();
 		return RegisteredObjectsHelper.getKeyOrThrow(asItem).getNamespace().equals(id);
 	}
+	public boolean contains(Fluid fluid) {
+		if (!isLoaded() || fluid == Fluids.EMPTY) return false;
+		return BuiltInRegistries.FLUID.getKey(fluid).getNamespace().equals(id);
+	}
 	public boolean isLoaded() {
-		if (!loaded) loaded = LoadingModList.get().getModFileById(id) != null;
-		return loaded;
+		return LoadingModList.get().getModFileById(id) != null;
 	}
 	public <T> Optional<T> runIfInstalled(Supplier<T> toRun) {
 		if (isLoaded()) return Optional.ofNullable(toRun.get());

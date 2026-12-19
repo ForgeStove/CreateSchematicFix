@@ -1,7 +1,7 @@
 package io.github.forgestove.create_schematic_fix.foundation.mixin.fix.chainconveyor;
 import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorBlockEntity;
 import io.github.forgestove.create_schematic_fix.CSF;
-import io.github.forgestove.create_schematic_fix.foundation.events.fix.ChainConveyorFix;
+import io.github.forgestove.create_schematic_fix.foundation.util.ChainConveyorUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.nbt.CompoundTag;
@@ -27,7 +27,7 @@ public abstract class ChainConveyorSchematicFixMixin {
 		var level = self.getLevel();
 		if (level == null || level.isClientSide) return;
 		var pos = self.getBlockPos();
-		var valid = ChainConveyorFix.validConnections(connections);
+		var valid = ChainConveyorUtil.validConnections(connections);
 		valid.removeIf(connection -> {
 			var target = pos.offset(connection);
 			return level.isLoaded(target) && !(level.getBlockEntity(target) instanceof ChainConveyorBlockEntity);

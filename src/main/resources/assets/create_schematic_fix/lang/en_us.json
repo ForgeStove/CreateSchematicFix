@@ -1,8 +1,10 @@
 {
 	"create_schematic_fix.config.category.extra": "Extra",
 	"create_schematic_fix.config.category.fix": "Fix",
-	"create_schematic_fix.config.option.extra.fluidPrint": "Blueprint fluid printing",
-	"create_schematic_fix.config.option.extra.fluidPrint.tooltip": "Allows the schematicannon to draw fluids from adjacent fluid containers or fluid items to print fluids from blueprints",
+	"create_schematic_fix.config.option.extra.fluidBlockPrint": "Fluid block printing",
+	"create_schematic_fix.config.option.extra.fluidBlockPrint.tooltip": "Allows printing fluid-containing blocks from blueprints, including fluid sources, waterlogged and lava-logged blocks",
+	"create_schematic_fix.config.option.extra.fluidContainerPrint": "Fluid container contents printing",
+	"create_schematic_fix.config.option.extra.fluidContainerPrint.tooltip": "Allows the schematicannon to draw fluids from adjacent fluid containers or fluid items to print fluid contents in tanks, cauldrons and similar containers",
 	"create_schematic_fix.config.option.extra.fluidRender": "Blueprint preview fluid rendering",
 	"create_schematic_fix.config.option.extra.fluidRender.tooltip": "Renders fluids in blueprint previews",
 	"create_schematic_fix.config.option.fix.beltFix": "Belt data fix",
@@ -19,10 +21,12 @@
 	"create_schematic_fix.config.option.fix.frogportFix.tooltip": "Keeps full configuration data when printing package frogports",
 	"create_schematic_fix.config.option.fix.itemVaultFix": "Item vault printing fix",
 	"create_schematic_fix.config.option.fix.itemVaultFix.tooltip": "Keeps controller and size information when printing item vaults and corrects the controller position when transforming structures",
-	"create_schematic_fix.config.option.fix.mechanicalArmFix": "Mechanical arm interaction point fix",
-	"create_schematic_fix.config.option.fix.mechanicalArmFix.tooltip": "Keeps interaction point configuration when printing mechanical arms and defers initialization until target chunks are loaded",
+	"create_schematic_fix.config.option.fix.mechanicalArmFix": "Mechanical arm print order fix",
+	"create_schematic_fix.config.option.fix.mechanicalArmFix.tooltip": "Places mechanical arms after blocks such as belt funnels when printing, preventing interaction points from being lost",
 	"create_schematic_fix.config.option.fix.packagerFix": "Packager activation fix",
 	"create_schematic_fix.config.option.fix.packagerFix.tooltip": "Keeps the redstone-powered state when printing packagers, repackagers and their addon variants",
+	"create_schematic_fix.config.option.fix.powderSnowFix": "Powder snow printing fix",
+	"create_schematic_fix.config.option.fix.powderSnowFix.tooltip": "Returns an empty bucket when printing powder snow",
 	"create_schematic_fix.config.option.fix.poweredShaftFix": "Powered shaft printing fix",
 	"create_schematic_fix.config.option.fix.poweredShaftFix.tooltip": "Fixes powered shafts not being placed correctly and their materials not being counted when printing blueprints"
 }

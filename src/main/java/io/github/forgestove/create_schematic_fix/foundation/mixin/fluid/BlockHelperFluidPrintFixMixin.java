@@ -8,6 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -29,8 +30,8 @@ public abstract class BlockHelperFluidPrintFixMixin {
 		Operation<CompoundTag> original
 	) {
 		var data = original.call(level, blockState, blockEntity);
-		if (!CSF.serverConfig.extra.fluidPrint) return data;
-		var fluids = FluidRequirementHelper.getRequiredFluids(blockState, blockEntity);
+		if (!CSF.serverConfig.extra.fluidContainerPrint) return data;
+		var fluids = FluidRequirementHelper.getContainerFluids(blockState, blockEntity);
 		if (fluids.isEmpty()) return data;
 		if (data == null) data = new CompoundTag();
 		var list = new ListTag();
@@ -42,6 +43,11 @@ public abstract class BlockHelperFluidPrintFixMixin {
 		if (!list.isEmpty()) data.put(FluidRequirementHelper.PRINTED_FLUIDS_KEY, list);
 		return data;
 	}
+	@WrapMethod(method = "setZeroAge")
+	private static BlockState keepCauldronState(BlockState state, Operation<BlockState> original) {
+		if (CSF.serverConfig.extra.fluidContainerPrint && state.is(BlockTags.CAULDRONS)) return state;
+		return original.call(state);
+	}
 	@WrapMethod(method = "placeSchematicBlock")
 	private static void restorePrintedFluids(
 		Level world,
@@ -51,11 +57,11 @@ public abstract class BlockHelperFluidPrintFixMixin {
 		@Nullable CompoundTag data,
 		Operation<Void> original
 	) {
-		var cauldronFluid = CSF.serverConfig.extra.fluidPrint ? FluidRequirementHelper.getCauldronFluid(state) : null;
+		var cauldronState = CSF.serverConfig.extra.fluidContainerPrint && state.is(BlockTags.CAULDRONS) && !state.is(Blocks.CAULDRON) ? state : null;
 		original.call(world, state, target, stack, data);
-		if (!CSF.serverConfig.extra.fluidPrint) return;
-		if (cauldronFluid != null && world.getBlockState(target).is(Blocks.CAULDRON))
-			world.setBlock(target, state, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+		if (!CSF.serverConfig.extra.fluidContainerPrint) return;
+		if (cauldronState != null && world.getBlockState(target).is(Blocks.CAULDRON))
+			world.setBlock(target, cauldronState, Block.UPDATE_ALL);
 		if (data == null || !data.contains(FluidRequirementHelper.PRINTED_FLUIDS_KEY, Tag.TAG_LIST)) return;
 		var list = data.getList(FluidRequirementHelper.PRINTED_FLUIDS_KEY, Tag.TAG_COMPOUND);
 		if (list.isEmpty()) return;

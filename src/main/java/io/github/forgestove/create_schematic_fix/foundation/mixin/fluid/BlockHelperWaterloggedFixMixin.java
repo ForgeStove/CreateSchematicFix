@@ -22,7 +22,7 @@ public abstract class BlockHelperWaterloggedFixMixin {
 		Operation<Object> original
 	) {
 		var result = original.call(state, property, value);
-		if (!CSF.serverConfig.extra.fluidPrint) return result;
+		if (!CSF.serverConfig.extra.fluidBlockPrint) return result;
 		if (!(result instanceof BlockState cleared)) return result;
 		if (state.getFluidState().isEmpty() || !cleared.getFluidState().isEmpty()) return result;
 		return state;

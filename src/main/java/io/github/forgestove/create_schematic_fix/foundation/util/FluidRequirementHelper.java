@@ -3,12 +3,14 @@ import com.simibubi.create.content.schematics.requirement.ItemRequirement;
 import com.simibubi.create.content.schematics.requirement.ItemRequirement.ItemUseType;
 import io.github.forgestove.create_schematic_fix.CSF;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.capabilities.Capabilities.FluidHandler;
 import net.neoforged.neoforge.fluids.CauldronFluidContent;
@@ -20,6 +22,17 @@ import java.util.ArrayList;
 import java.util.List;
 public final class FluidRequirementHelper {
 	public static final String PRINTED_FLUIDS_KEY = "PrintedFluids";
+	@Nullable
+	private static Fluid getPowderSnowFluid() {
+		var fluid = Mods.fluidlogistics.getFluid("powder_snow");
+		return Mods.fluidlogistics.contains(fluid) ? fluid : null;
+	}
+	private static ItemRequirement powderSnowRequirement() {
+		var fluid = getPowderSnowFluid();
+		return fluid != null
+			? new ItemRequirement(new FluidStackRequirement(new FluidStack(fluid, 1000)))
+			: new ItemRequirement(new PowderSnowBucketRequirement());
+	}
 	public static boolean isPrintable(FluidStack fluid) {
 		if (fluid.isEmpty()) return false;
 		return fluid.getFluid().getBucket() != Items.AIR;
@@ -33,13 +46,22 @@ public final class FluidRequirementHelper {
 	}
 	public static List<FluidStack> getRequiredFluids(BlockState state, @Nullable BlockEntity be) {
 		var result = new ArrayList<FluidStack>();
+		if (CSF.serverConfig.extra.fluidContainerPrint)
+			for (var fluid : getContainerFluids(state, be)) addFluid(result, fluid);
+		if (CSF.serverConfig.extra.fluidBlockPrint && getCauldronFluid(state) == null) {
+			var fluidState = state.getFluidState();
+			if (!fluidState.isEmpty() && fluidState.isSource()) addFluid(result, new FluidStack(fluidState.getType(), 1000));
+		}
+		return result;
+	}
+	public static List<FluidStack> getContainerFluids(BlockState state, @Nullable BlockEntity be) {
+		var result = new ArrayList<FluidStack>();
+		if (!CSF.serverConfig.extra.fluidContainerPrint) return result;
 		var cauldronFluid = getCauldronFluid(state);
 		if (cauldronFluid != null) {
 			result.add(cauldronFluid);
 			return result;
 		}
-		var fluidState = state.getFluidState();
-		if (!fluidState.isEmpty() && fluidState.isSource()) addFluid(result, new FluidStack(fluidState.getType(), 1000));
 		if (be != null) collectContainerFluids(be, result);
 		return result;
 	}
@@ -74,17 +96,24 @@ public final class FluidRequirementHelper {
 		return null;
 	}
 	public static ItemRequirement addFluidRequirement(BlockState state, @Nullable BlockEntity be, ItemRequirement original) {
-		if (!CSF.serverConfig.extra.fluidPrint) return original;
+		var powderSnowFix = CSF.serverConfig.fix.powderSnowFix;
+		if (state.is(Blocks.POWDER_SNOW)) return powderSnowFix ? powderSnowRequirement() : original;
+		var containerPrint = CSF.serverConfig.extra.fluidContainerPrint;
+		if (!CSF.serverConfig.extra.fluidBlockPrint && !containerPrint) return original;
 		var fluids = getRequiredFluids(state, be);
-		if (fluids.isEmpty()) return original;
-		if (original == ItemRequirement.INVALID
-			&& state.getBlock() != Blocks.CAULDRON
-			&& CauldronFluidContent.getForBlock(state.getBlock()) != null)
+		var powderSnow = containerPrint && state.is(Blocks.POWDER_SNOW_CAULDRON);
+		if (fluids.isEmpty() && !powderSnow) return original;
+		if (original == ItemRequirement.INVALID && state.is(BlockTags.CAULDRONS) && !state.is(Blocks.CAULDRON))
 			original = new ItemRequirement(ItemUseType.CONSUME, new ItemStack(Items.CAULDRON));
 		for (var fluid : fluids) {
 			var fluidRequirement = new ItemRequirement(new FluidStackRequirement(fluid));
 			if (original == ItemRequirement.INVALID || original.isEmpty()) original = fluidRequirement;
 			else original = original.union(fluidRequirement);
+		}
+		if (powderSnow) {
+			var snowRequirement = powderSnowRequirement();
+			if (original == ItemRequirement.INVALID || original.isEmpty()) return snowRequirement;
+			return original.union(snowRequirement);
 		}
 		return original;
 	}

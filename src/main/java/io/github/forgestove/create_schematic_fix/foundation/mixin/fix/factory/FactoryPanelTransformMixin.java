@@ -7,7 +7,7 @@ import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlockEntit
 import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelConnection;
 import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelPosition;
 import io.github.forgestove.create_schematic_fix.CSF;
-import io.github.forgestove.create_schematic_fix.foundation.events.fix.FactoryGaugeFix;
+import io.github.forgestove.create_schematic_fix.foundation.events.FactoryPanelCoordinateFix;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.nbt.CompoundTag;
@@ -29,7 +29,7 @@ public abstract class FactoryPanelTransformMixin implements TransformableBlockEn
 	@Unique private boolean csf$relativePositions;
 	@Inject(method = "read", at = @At("HEAD"))
 	private void readRelativeMarker(CompoundTag tag, Provider registries, boolean clientPacket, CallbackInfo ci) {
-		csf$relativePositions = tag.getBoolean(FactoryGaugeFix.RELATIVE_POSITIONS_KEY);
+		csf$relativePositions = tag.getBoolean(FactoryPanelCoordinateFix.RELATIVE_POSITIONS_KEY);
 	}
 	@Override
 	public void transform(BlockEntity blockEntity, StructureTransform transform) {

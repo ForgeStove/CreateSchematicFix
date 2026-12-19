@@ -20,9 +20,11 @@ public class CSFServerConfig {
 		public boolean itemVaultFix = true;
 		public boolean beltFix = true;
 		public boolean packagerFix = true;
+		public boolean powderSnowFix = true;
 	}
 	public static class Extra {
-		public boolean fluidPrint = true;
+		public boolean fluidBlockPrint = true;
+		public boolean fluidContainerPrint = true;
 	}
 	public static class BlocksChangeHandler implements ConfigChangeHandler {
 		@Override

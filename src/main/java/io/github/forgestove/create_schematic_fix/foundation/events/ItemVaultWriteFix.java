@@ -1,4 +1,4 @@
-package io.github.forgestove.create_schematic_fix.foundation.events.fix;
+package io.github.forgestove.create_schematic_fix.foundation.events;
 import com.simibubi.create.AllBlockEntityTypes;
 import com.simibubi.create.api.schematic.nbt.SafeNbtWriterRegistry;
 import com.simibubi.create.content.logistics.vault.ItemVaultBlockEntity;
@@ -7,9 +7,9 @@ import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.world.level.block.entity.BlockEntity;
-public class ItemVaultFix {
+public class ItemVaultWriteFix {
 	public static void register() {
-		SafeNbtWriterRegistry.REGISTRY.register(AllBlockEntityTypes.ITEM_VAULT.get(), ItemVaultFix::writeSafe);
+		SafeNbtWriterRegistry.REGISTRY.register(AllBlockEntityTypes.ITEM_VAULT.get(), ItemVaultWriteFix::writeSafe);
 	}
 	private static void writeSafe(BlockEntity be, CompoundTag tag, Provider registries) {
 		if (!(be instanceof ItemVaultBlockEntity vault)) return;
