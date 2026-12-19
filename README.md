@@ -10,12 +10,12 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-Create: Schematic Fix is a Minecraft mod that fixes and enhances blueprint saving and printing in Create. Every feature can be toggled
+Create: Schematic Fix is a Create addon mod that fixes and enhances blueprint saving and printing in Create. Every feature can be toggled
 independently in the config. It must be installed on both the client and the server.
 
 ## Installation
 
-Create: Schematic Fix requires NeoForge and Create. Place the jar in the `mods` folder of both the server and the client. Existing
+Create: Schematic Fix requires Create. It must be installed on both the server and the client. Existing
 schematics that were saved by vanilla Create do not contain the extra coordinate data, so save the blueprints again after installing the mod to
 get the coordinate fixes.
 
