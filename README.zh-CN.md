@@ -4,7 +4,7 @@
   <img src=".idea/icon.png" alt="Logo" width="200">
 </p>
 
-[![CurseForge](https://img.shields.io/badge/CurseForge-Create%3A%20Schematic%20Fix-e04e14?style=flat&logo=curseforge&logoColor=1c1c1c)](https://www.curseforge.com/minecraft/mc-mods/create-schematic-fix)
+[![CurseForge](https://img.shields.io/curseforge/dt/1881197?logo=curseforge&label=&suffix=%20&style=flat&color=242629&labelColor=e04e14&logoColor=1c1c1c)](https://www.curseforge.com/minecraft/mc-mods/create-schematic-fix)
 [![License](https://img.shields.io/github/license/ForgeStove/CreateSchematicFix?style=flat&color=900c3f)](https://github.com/ForgeStove/CreateSchematicFix?tab=readme-ov-file#MIT-1-ov-file)
 [![Afdian](https://afdian.moeci.com/17/badge.svg)](https://ifdian.net/a/ForgeStove)
 
